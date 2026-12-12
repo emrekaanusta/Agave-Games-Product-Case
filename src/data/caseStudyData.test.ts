@@ -225,6 +225,31 @@ test('all referenced image files exist on disk, Pinocchio screenshot is included
     'Section 3.1 reference website URL must match requested URL'
   );
 
+  assert.equal(
+    allSrcs.includes('/assets/aistudio/WhatsApp_Image_2026-12-12_at_14.56.09_48390f53.jpeg'),
+    true,
+    'Find ’Em All interstitial ad screenshot must be included'
+  );
+  assert.equal(TASK_1_DATA.monetizationExperiment.groups.length, 3);
+  assert.equal(TASK_1_DATA.monetizationExperiment.metrics.length, 5);
+  assert.equal(
+    TASK_1_DATA.monetizationExperiment.closingGoal,
+    'The goal would be to find the right balance between early player experience and monetization, rather than simply reducing the number of ads.'
+  );
+
+  for (const faviconFile of [
+    'public/favicon.svg',
+    'public/favicon-32x32.png',
+    'public/favicon-16x16.png',
+    'public/apple-touch-icon.png',
+  ]) {
+    assert.equal(
+      fs.existsSync(path.resolve(process.cwd(), faviconFile)),
+      true,
+      `Missing favicon asset: ${faviconFile}`
+    );
+  }
+
   for (const src of allSrcs) {
     assert.equal(src.includes('switch_gate'), false, 'Switch Gate screenshot must not be included');
     assert.equal(src.includes('closed_gate'), false, 'Closed Gate screenshot must not be included');

@@ -83,6 +83,15 @@ export const TASK_1_DATA = {
           text: 'One thing I noticed is that advertising can interrupt the experience. Find ’Em All uses banner ads and interstitial ads after levels, and I also encountered them when starting levels. I would be interested in testing whether delaying forced ads during the first 20 levels could improve early retention. I would not treat this as an automatic recommendation, though; it should be evaluated through retention and monetization data.',
         },
         {
+          type: 'image',
+          image: {
+            src: '/assets/aistudio/WhatsApp_Image_2026-12-12_at_14.56.09_48390f53.jpeg',
+            alt: 'Screenshot of an interstitial advertisement encountered in Find ’Em All',
+            caption: 'Example of an interstitial advertisement encountered in Find ’Em All.',
+            aspect: 'portrait',
+          },
+        },
+        {
           type: 'paragraph',
           text: 'Overall: Find ’Em All provides a straightforward hidden-object experience with a friendly theme and a useful collection system. Its progression features add value, although I think there is room to make the overall experience feel more engaging.',
         },
@@ -328,6 +337,54 @@ export const TASK_1_DATA = {
       ],
     },
   ] as Task1GameSection[],
+  monetizationExperiment: {
+    id: 'task-1-monetization',
+    kicker: 'Proposed A/B Experiment · Find ’Em All',
+    heading: 'Monetization Experiment',
+    observation:
+      'In my playthrough, I noticed that Search It by Leap Games introduced banner and interstitial ads at around Level 20. This made me wonder whether a similar approach could work for Find ’Em All, giving players more time to engage with the game before introducing forced ads.',
+    groupsHeading: 'A/B Test Proposal',
+    groups: [
+      {
+        label: 'Control Group',
+        timing: 'Current Ad Setup',
+        description: 'Keeps Find ’Em All\'s current ad setup.',
+        accentColor: '#5E5A6D',
+        surfaceBg: '#FAF8F5',
+      },
+      {
+        label: 'Test Group A',
+        timing: 'After Level 10',
+        description: 'Introduces forced interstitial ads after Level 10.',
+        accentColor: '#B45309',
+        surfaceBg: '#FFFBEB',
+      },
+      {
+        label: 'Test Group B',
+        timing: 'After Level 20',
+        description: 'Introduces forced interstitial ads after Level 20.',
+        accentColor: '#C83E20',
+        surfaceBg: '#FFF5F2',
+      },
+    ],
+    groupFollowUp:
+      'Banner ads could remain unchanged across all groups. We could also test whether showing interstitials after completing a level creates a smoother experience than showing them when players are about to start one.',
+    metricsHeading: 'How Success Would Be Measured',
+    metrics: [
+      'Day 1 and Day 7 retention',
+      'Level completion rate',
+      'Average session length',
+      'Average number of interstitial ads seen per player',
+      'Revenue per daily active user (ARPDAU)',
+    ],
+    scopeHeading: 'Implementation Scope',
+    scopeParagraphs: [
+      'The technical setup could potentially be completed within one development sprint, provided the existing ad system supports configurable ad placements and tracking.',
+      'However, collecting enough data and evaluating the experiment would likely take longer than one sprint.',
+    ],
+    closingGoal:
+      'The goal would be to find the right balance between early player experience and monetization, rather than simply reducing the number of ads.',
+  },
   takeaways: {
     heading: 'Overall Comparison and Key Takeaways',
     paragraphs: [

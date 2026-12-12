@@ -85,14 +85,23 @@ export default function Task1Section({ onOpenLightbox }: Task1SectionProps) {
           aria-label="Task 1 games"
           className="mt-8 flex flex-wrap items-center gap-2 border-y border-[#1D1A2B]/8 py-3.5"
         >
-          {TASK_1_DATA.games.map((game) => (
-            <a
-              key={game.id}
-              href={`#${game.id}`}
-              className="rounded-lg px-3 py-1.5 text-xs font-semibold text-[#4A4658] transition-colors hover:bg-white hover:text-[#1D1A2B] whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E85D3F]"
-            >
-              {game.heading.split(' — ')[0]}
-            </a>
+          {TASK_1_DATA.games.map((game, idx) => (
+            <span key={game.id} className="contents">
+              <a
+                href={`#${game.id}`}
+                className="rounded-lg px-3 py-1.5 text-xs font-semibold text-[#4A4658] transition-colors hover:bg-white hover:text-[#1D1A2B] whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E85D3F]"
+              >
+                {game.heading.split(' — ')[0]}
+              </a>
+              {idx === 0 && (
+                <a
+                  href={`#${TASK_1_DATA.monetizationExperiment.id}`}
+                  className="rounded-lg px-3 py-1.5 text-xs font-semibold text-[#C83E20] transition-colors hover:bg-[#FFF3EF] whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E85D3F]"
+                >
+                  Monetization Experiment
+                </a>
+              )}
+            </span>
           ))}
           <a
             href="#task-1-takeaways"
@@ -107,129 +116,219 @@ export default function Task1Section({ onOpenLightbox }: Task1SectionProps) {
           {TASK_1_DATA.games.map((game) => {
             const rows = groupGameBlocks(game.blocks);
             let pairCounter = 0;
+            const experiment = TASK_1_DATA.monetizationExperiment;
 
             return (
-              <article
-                key={game.id}
-                id={game.id}
-                aria-labelledby={`${game.id}-heading`}
-                className="rounded-3xl border border-[#1D1A2B]/8 bg-white p-5 shadow-xs sm:p-9 lg:p-11"
-              >
-                <div className="space-y-10 sm:space-y-12">
-                  {rows.map((row, rowIdx) => {
-                    if (row.kind === 'prose') {
-                      const regularParas = row.paragraphs.filter(
-                        (p) => !p.startsWith('Overall:')
-                      );
-                      const overallParas = row.paragraphs.filter((p) =>
-                        p.startsWith('Overall:')
-                      );
+              <div key={game.id} className="space-y-14">
+                <article
+                  id={game.id}
+                  aria-labelledby={`${game.id}-heading`}
+                  className="rounded-3xl border border-[#1D1A2B]/8 bg-white p-5 shadow-xs sm:p-9 lg:p-11"
+                >
+                  <div className="space-y-10 sm:space-y-12">
+                    {rows.map((row, rowIdx) => {
+                      if (row.kind === 'prose') {
+                        const regularParas = row.paragraphs.filter(
+                          (p) => !p.startsWith('Overall:')
+                        );
+                        const overallParas = row.paragraphs.filter((p) =>
+                          p.startsWith('Overall:')
+                        );
 
-                      return (
-                        <div
-                          key={rowIdx}
-                          className="space-y-6 border-t border-[#1D1A2B]/8 pt-8"
-                        >
-                          {regularParas.length > 0 && (
-                            <div className="max-w-[68ch] space-y-5">
-                              {regularParas.map((p, pIdx) => (
-                                <p
-                                  key={pIdx}
-                                  className="text-[16.5px] leading-[1.78] text-[#353144]"
-                                >
-                                  {p}
-                                </p>
-                              ))}
+                        return (
+                          <div
+                            key={rowIdx}
+                            className="space-y-6 border-t border-[#1D1A2B]/8 pt-8"
+                          >
+                            {regularParas.length > 0 && (
+                              <div className="max-w-[68ch] space-y-5">
+                                {regularParas.map((p, pIdx) => (
+                                  <p
+                                    key={pIdx}
+                                    className="text-[16.5px] leading-[1.78] text-[#353144]"
+                                  >
+                                    {p}
+                                  </p>
+                                ))}
+                              </div>
+                            )}
+
+                            {overallParas.map((p, pIdx) => (
+                              <p
+                                key={`overall-${pIdx}`}
+                                className="max-w-[68ch] rounded-2xl border border-[#1D1A2B]/8 bg-[#FAF8F5] px-5 py-4 text-[16.5px] leading-[1.78] font-medium text-[#1D1A2B] sm:px-6 sm:py-5"
+                              >
+                                {p}
+                              </p>
+                            ))}
+                          </div>
+                        );
+                      }
+
+                      const currentPairIndex = pairCounter;
+                      pairCounter += 1;
+                      const isOpeningPair = currentPairIndex === 0;
+                      const isShort = isShortParagraphGroup(row.paragraphs);
+                      const imageSide = currentPairIndex % 2 === 0 ? 'right' : 'left';
+
+                      if (isOpeningPair) {
+                        return (
+                          <EditorialPair
+                            key={rowIdx}
+                            image={row.image}
+                            onOpenLightbox={onOpenLightbox}
+                            imageSide="right"
+                            surfaceBg={game.tintBg}
+                            surfaceBorderClass="border-[#1D1A2B]/6"
+                            layout={isShort ? 'spotlight' : 'editorial'}
+                            figureSize="feature"
+                            align="center"
+                          >
+                            <div>
+                              <span
+                                className="mb-4 block h-1 w-10 rounded-full"
+                                style={{ backgroundColor: game.accentColor }}
+                                aria-hidden="true"
+                              />
+                              <h3
+                                id={`${game.id}-heading`}
+                                className="font-display text-2xl font-bold tracking-tight text-[#1D1A2B] sm:text-[1.8rem]"
+                              >
+                                {game.heading}
+                              </h3>
+                              <div className="mt-5 space-y-4">
+                                {row.paragraphs.map((p, pIdx) => (
+                                  <p
+                                    key={pIdx}
+                                    className="text-[16.5px] leading-[1.78] text-[#353144]"
+                                  >
+                                    {p}
+                                  </p>
+                                ))}
+                              </div>
                             </div>
-                          )}
+                          </EditorialPair>
+                        );
+                      }
 
-                          {overallParas.map((p, pIdx) => (
-                            <p
-                              key={`overall-${pIdx}`}
-                              className="max-w-[68ch] rounded-2xl border border-[#1D1A2B]/8 bg-[#FAF8F5] px-5 py-4 text-[16.5px] leading-[1.78] font-medium text-[#1D1A2B] sm:px-6 sm:py-5"
-                            >
-                              {p}
-                            </p>
-                          ))}
-                        </div>
-                      );
-                    }
-
-                    const currentPairIndex = pairCounter;
-                    pairCounter += 1;
-                    const isOpeningPair = currentPairIndex === 0;
-                    const isShort = isShortParagraphGroup(row.paragraphs);
-                    const imageSide = currentPairIndex % 2 === 0 ? 'right' : 'left';
-
-                    if (isOpeningPair) {
                       return (
                         <EditorialPair
                           key={rowIdx}
                           image={row.image}
                           onOpenLightbox={onOpenLightbox}
-                          imageSide="right"
-                          surfaceBg={game.tintBg}
+                          imageSide={imageSide}
+                          surfaceBg={isShort ? '#FAF8F5' : undefined}
                           surfaceBorderClass="border-[#1D1A2B]/6"
                           layout={isShort ? 'spotlight' : 'editorial'}
                           figureSize="feature"
                           align="center"
                         >
-                          <div>
-                            <span
-                              className="mb-4 block h-1 w-10 rounded-full"
-                              style={{ backgroundColor: game.accentColor }}
-                              aria-hidden="true"
-                            />
-                            <h3
-                              id={`${game.id}-heading`}
-                              className="font-display text-2xl font-bold tracking-tight text-[#1D1A2B] sm:text-[1.8rem]"
-                            >
-                              {game.heading}
-                            </h3>
-                            <div className="mt-5 space-y-4">
-                              {row.paragraphs.map((p, pIdx) => (
-                                <p
-                                  key={pIdx}
-                                  className="text-[16.5px] leading-[1.78] text-[#353144]"
-                                >
-                                  {p}
-                                </p>
-                              ))}
-                            </div>
+                          <div className="space-y-5">
+                            {row.paragraphs.map((p, pIdx) => (
+                              <p
+                                key={pIdx}
+                                className={`text-[16.5px] leading-[1.78] text-[#353144] ${
+                                  p.startsWith('Overall:') ? 'font-medium text-[#1D1A2B]' : ''
+                                }`}
+                              >
+                                {p}
+                              </p>
+                            ))}
                           </div>
                         </EditorialPair>
                       );
-                    }
+                    })}
+                  </div>
+                </article>
 
-                    return (
-                      <EditorialPair
-                        key={rowIdx}
-                        image={row.image}
-                        onOpenLightbox={onOpenLightbox}
-                        imageSide={imageSide}
-                        surfaceBg={isShort ? '#FAF8F5' : undefined}
-                        surfaceBorderClass="border-[#1D1A2B]/6"
-                        layout={isShort ? 'spotlight' : 'editorial'}
-                        figureSize="feature"
-                        align="center"
+                {game.id === 'find-em-all' && (
+                  <article
+                    id={experiment.id}
+                    aria-labelledby={`${experiment.id}-heading`}
+                    className="rounded-3xl border border-[#E85D3F]/20 bg-[#FFFDFB] p-6 shadow-xs sm:p-9 lg:p-10"
+                  >
+                    <div className="max-w-3xl">
+                      <span className="text-xs font-semibold tracking-wider text-[#C83E20] uppercase">
+                        {experiment.kicker}
+                      </span>
+                      <h3
+                        id={`${experiment.id}-heading`}
+                        className="mt-2 font-display text-2xl font-bold tracking-tight text-[#1D1A2B] sm:text-[1.7rem]"
                       >
-                        <div className="space-y-5">
-                          {row.paragraphs.map((p, pIdx) => (
-                            <p
-                              key={pIdx}
-                              className={`text-[16.5px] leading-[1.78] text-[#353144] ${
-                                p.startsWith('Overall:') ? 'font-medium text-[#1D1A2B]' : ''
-                              }`}
-                            >
-                              {p}
+                        {experiment.heading}
+                      </h3>
+                      <p className="mt-4 max-w-[68ch] text-[16px] leading-[1.76] text-[#353144]">
+                        {experiment.observation}
+                      </p>
+                    </div>
+
+                    {/* Visual 3-Group A/B Test Comparison */}
+                    <div className="mt-7 border-t border-[#1D1A2B]/8 pt-7">
+                      <h4 className="font-display text-lg font-bold text-[#1D1A2B]">
+                        {experiment.groupsHeading}
+                      </h4>
+                      <div className="mt-4 grid gap-4 md:grid-cols-3">
+                        {experiment.groups.map((group) => (
+                          <div
+                            key={group.label}
+                            style={{ backgroundColor: group.surfaceBg }}
+                            className="rounded-2xl border border-[#1D1A2B]/8 p-5"
+                          >
+                            <span
+                              className="mb-3 block h-1 w-8 rounded-full"
+                              style={{ backgroundColor: group.accentColor }}
+                              aria-hidden="true"
+                            />
+                            <p className="font-display text-base font-bold text-[#1D1A2B]">
+                              {group.label}
                             </p>
+                            <p
+                              className="mt-0.5 text-xs font-semibold"
+                              style={{ color: group.accentColor }}
+                            >
+                              {group.timing}
+                            </p>
+                            <p className="mt-2.5 text-[15px] leading-[1.65] text-[#353144]">
+                              {group.description}
+                            </p>
+                          </div>
+                        ))}
+                      </div>
+                      <p className="mt-4 max-w-[68ch] text-[15.5px] leading-[1.72] text-[#4A4658]">
+                        {experiment.groupFollowUp}
+                      </p>
+                    </div>
+
+                    {/* Metrics & Implementation Scope */}
+                    <div className="mt-7 grid gap-8 border-t border-[#1D1A2B]/8 pt-7 lg:grid-cols-2 lg:gap-10">
+                      <div>
+                        <h4 className="font-display text-lg font-bold text-[#1D1A2B]">
+                          {experiment.metricsHeading}
+                        </h4>
+                        <ul className="mt-3.5 list-disc space-y-2 pl-5 text-[15.5px] leading-[1.65] text-[#353144]">
+                          {experiment.metrics.map((metric) => (
+                            <li key={metric}>{metric}</li>
                           ))}
-                        </div>
-                      </EditorialPair>
-                    );
-                  })}
-                </div>
-              </article>
+                        </ul>
+                      </div>
+
+                      <div className="space-y-3.5">
+                        <h4 className="font-display text-lg font-bold text-[#1D1A2B]">
+                          {experiment.scopeHeading}
+                        </h4>
+                        {experiment.scopeParagraphs.map((p, idx) => (
+                          <p key={idx} className="text-[15.5px] leading-[1.7] text-[#353144]">
+                            {p}
+                          </p>
+                        ))}
+                        <p className="rounded-2xl border border-[#E85D3F]/18 bg-[#FFF5F2] px-4 py-3.5 text-[15.5px] leading-[1.68] font-medium text-[#1D1A2B]">
+                          {experiment.closingGoal}
+                        </p>
+                      </div>
+                    </div>
+                  </article>
+                )}
+              </div>
             );
           })}
         </div>
