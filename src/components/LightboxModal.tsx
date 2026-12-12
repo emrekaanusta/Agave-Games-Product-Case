@@ -1,6 +1,7 @@
 import { useEffect } from 'react';
 import { X } from 'lucide-react';
 import type { ReportImage } from '../data/caseStudyData';
+import { resolveAssetUrl } from '../utils/assetUrl';
 
 interface LightboxModalProps {
   image: ReportImage | null;
@@ -49,7 +50,7 @@ export default function LightboxModal({ image, onClose }: LightboxModalProps) {
 
         <div className="flex max-h-[76vh] w-full items-center justify-center overflow-auto rounded-xl bg-[#F6F4EF] p-2">
           <img
-            src={image.src}
+            src={resolveAssetUrl(image.src)}
             alt={image.alt}
             referrerPolicy="no-referrer"
             className="max-h-[72vh] w-auto max-w-full rounded-lg object-contain"

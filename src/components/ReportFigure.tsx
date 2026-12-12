@@ -1,5 +1,6 @@
 import { Expand } from 'lucide-react';
 import type { ReportImage } from '../data/caseStudyData';
+import { resolveAssetUrl } from '../utils/assetUrl';
 
 export type FigureSize = 'standard' | 'feature' | 'large' | 'detail';
 
@@ -51,7 +52,7 @@ export default function ReportFigure({
           className="group relative flex w-full items-center justify-center overflow-hidden rounded-2xl border border-[#C8B9A6]/55 bg-[#F6EFE4] p-6 text-left transition-transform duration-200 hover:-translate-y-0.5 hover:shadow-md focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#B45309] sm:p-8"
         >
           <img
-            src={image.src}
+            src={resolveAssetUrl(image.src)}
             alt={image.alt}
             loading="lazy"
             referrerPolicy="no-referrer"
@@ -72,7 +73,7 @@ export default function ReportFigure({
           className="group relative w-full overflow-hidden rounded-2xl border border-[#1D1A2B]/10 bg-[#F3F1EC] text-left shadow-[0_14px_34px_-14px_rgba(29,26,43,0.18)] transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[0_18px_40px_-14px_rgba(29,26,43,0.24)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#E85D3F]"
         >
           <img
-            src={image.src}
+            src={resolveAssetUrl(image.src)}
             alt={image.alt}
             loading="lazy"
             referrerPolicy="no-referrer"
