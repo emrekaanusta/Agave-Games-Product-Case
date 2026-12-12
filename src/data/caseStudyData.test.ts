@@ -4,108 +4,89 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { TASK_1_DATA, TASK_2_DATA, TASK_3_DATA } from './caseStudyData';
 
-function extractAllTextLinesFromData(): string[] {
-  const lines: string[] = [];
-
-  // Task 1
-  lines.push(TASK_1_DATA.title);
-  lines.push(TASK_1_DATA.intro);
+function extractTask1AndTask3LinesFromData(): { task1: string[]; task3: string[] } {
+  const task1: string[] = [];
+  task1.push(TASK_1_DATA.title);
+  task1.push(TASK_1_DATA.intro);
   for (const game of TASK_1_DATA.games) {
-    lines.push(game.heading);
+    task1.push(game.heading);
     for (const block of game.blocks) {
       if (block.type === 'paragraph') {
-        lines.push(block.text);
+        task1.push(block.text);
       }
     }
   }
-  lines.push(TASK_1_DATA.takeaways.heading);
-  lines.push(...TASK_1_DATA.takeaways.paragraphs);
+  task1.push(TASK_1_DATA.takeaways.heading);
+  task1.push(...TASK_1_DATA.takeaways.paragraphs);
 
-  // Task 2
-  lines.push(TASK_2_DATA.title);
-  lines.push(...TASK_2_DATA.intro);
-  lines.push(TASK_2_DATA.comparisonHeading);
-  for (const game of TASK_2_DATA.games) {
-    lines.push(game.heading);
-    for (const block of game.blocks) {
-      if (block.type === 'paragraph') {
-        lines.push(block.text);
-      }
-    }
-  }
-  lines.push(TASK_2_DATA.observations.heading);
-  lines.push(...TASK_2_DATA.observations.paragraphs);
-  lines.push(TASK_2_DATA.recommendation.heading);
-  lines.push(...TASK_2_DATA.recommendation.paragraphs);
+  const task3: string[] = [];
+  task3.push(TASK_3_DATA.title);
+  task3.push(TASK_3_DATA.mainHeading);
+  task3.push(...TASK_3_DATA.conceptsMeta);
+  task3.push(TASK_3_DATA.section31.heading);
+  task3.push(...TASK_3_DATA.section31.paragraphs);
+  task3.push(TASK_3_DATA.section31.portalSubheading);
+  task3.push(...TASK_3_DATA.section31.portalParagraphs);
+  task3.push(TASK_3_DATA.section31.researchSubheading);
+  task3.push(...TASK_3_DATA.section31.researchIntroParagraphs);
+  task3.push(...TASK_3_DATA.section31.researchBullets);
+  task3.push(TASK_3_DATA.section31.researchClosingParagraph);
 
-  // Task 3
-  lines.push(TASK_3_DATA.title);
-  lines.push(TASK_3_DATA.mainHeading);
-  lines.push(...TASK_3_DATA.conceptsMeta);
-  lines.push(TASK_3_DATA.section31.heading);
-  lines.push(...TASK_3_DATA.section31.paragraphs);
-  lines.push(TASK_3_DATA.section31.portalSubheading);
-  lines.push(...TASK_3_DATA.section31.portalParagraphs);
-  lines.push(TASK_3_DATA.section31.researchSubheading);
-  lines.push(...TASK_3_DATA.section31.researchIntroParagraphs);
-  lines.push(...TASK_3_DATA.section31.researchBullets);
-  lines.push(TASK_3_DATA.section31.researchClosingParagraph);
+  task3.push(TASK_3_DATA.section32.heading);
+  task3.push(TASK_3_DATA.section32.conceptAHeading);
+  task3.push(...TASK_3_DATA.section32.conceptAParagraphs);
+  task3.push(TASK_3_DATA.section32.conceptBHeading);
+  task3.push(...TASK_3_DATA.section32.conceptBParagraphs);
 
-  lines.push(TASK_3_DATA.section32.heading);
-  lines.push(TASK_3_DATA.section32.conceptAHeading);
-  lines.push(...TASK_3_DATA.section32.conceptAParagraphs);
-  lines.push(TASK_3_DATA.section32.conceptBHeading);
-  lines.push(...TASK_3_DATA.section32.conceptBParagraphs);
-
-  lines.push(TASK_3_DATA.section33.heading);
-  lines.push(...TASK_3_DATA.section33.introParagraphs);
-  lines.push(TASK_3_DATA.section33.forwardSlashHeading);
+  task3.push(TASK_3_DATA.section33.heading);
+  task3.push(...TASK_3_DATA.section33.introParagraphs);
+  task3.push(TASK_3_DATA.section33.forwardSlashHeading);
   for (const row of TASK_3_DATA.section33.forwardSlashRows) {
-    lines.push(`${row.incoming}| ${row.outgoing}`);
+    task3.push(`${row.incoming}| ${row.outgoing}`);
   }
-  lines.push(TASK_3_DATA.section33.backslashHeading);
+  task3.push(TASK_3_DATA.section33.backslashHeading);
   for (const row of TASK_3_DATA.section33.backslashRows) {
-    lines.push(`${row.incoming}| ${row.outgoing}`);
+    task3.push(`${row.incoming}| ${row.outgoing}`);
   }
-  lines.push(...TASK_3_DATA.section33.postTableParagraphs);
-  lines.push(TASK_3_DATA.section33.exampleLead);
-  lines.push(TASK_3_DATA.section33.exampleSequence);
-  lines.push(TASK_3_DATA.section33.twoMirrorsParagraph1);
-  lines.push(TASK_3_DATA.section33.closingParagraph);
+  task3.push(...TASK_3_DATA.section33.postTableParagraphs);
+  task3.push(TASK_3_DATA.section33.exampleLead);
+  task3.push(TASK_3_DATA.section33.exampleSequence);
+  task3.push(TASK_3_DATA.section33.twoMirrorsParagraph1);
+  task3.push(TASK_3_DATA.section33.closingParagraph);
 
-  lines.push(TASK_3_DATA.section34.heading);
-  lines.push(TASK_3_DATA.section34.leadParagraph);
-  lines.push(...TASK_3_DATA.section34.bullets);
-  lines.push(...TASK_3_DATA.section34.closingParagraphs);
+  task3.push(TASK_3_DATA.section34.heading);
+  task3.push(TASK_3_DATA.section34.leadParagraph);
+  task3.push(...TASK_3_DATA.section34.bullets);
+  task3.push(...TASK_3_DATA.section34.closingParagraphs);
 
-  lines.push(TASK_3_DATA.section35.heading);
-  lines.push(...TASK_3_DATA.section35.paragraphs);
+  task3.push(TASK_3_DATA.section35.heading);
+  task3.push(...TASK_3_DATA.section35.paragraphs);
 
-  lines.push(TASK_3_DATA.section36.heading);
-  lines.push(...TASK_3_DATA.section36.introParagraphs);
-  lines.push(...TASK_3_DATA.section36.postImageParagraphs);
-  lines.push(TASK_3_DATA.section36.feedbackLead);
-  lines.push(...TASK_3_DATA.section36.feedbackBullets);
+  task3.push(TASK_3_DATA.section36.heading);
+  task3.push(...TASK_3_DATA.section36.introParagraphs);
+  task3.push(...TASK_3_DATA.section36.postImageParagraphs);
+  task3.push(TASK_3_DATA.section36.feedbackLead);
+  task3.push(...TASK_3_DATA.section36.feedbackBullets);
 
-  lines.push(TASK_3_DATA.section37.heading);
-  lines.push(...TASK_3_DATA.section37.introParagraphs);
-  lines.push(...TASK_3_DATA.section37.reflectionSteps);
-  lines.push(TASK_3_DATA.section37.repeatParagraph);
-  lines.push(...TASK_3_DATA.section37.continuityParagraphs);
-  lines.push(TASK_3_DATA.section37.exitParagraph);
+  task3.push(TASK_3_DATA.section37.heading);
+  task3.push(...TASK_3_DATA.section37.introParagraphs);
+  task3.push(...TASK_3_DATA.section37.reflectionSteps);
+  task3.push(TASK_3_DATA.section37.repeatParagraph);
+  task3.push(...TASK_3_DATA.section37.continuityParagraphs);
+  task3.push(TASK_3_DATA.section37.exitParagraph);
 
-  lines.push(TASK_3_DATA.section38.heading);
-  lines.push(TASK_3_DATA.section38.introParagraph);
-  lines.push(TASK_3_DATA.section38.prototypeLabel);
-  lines.push(TASK_3_DATA.section38.prototypeUrl);
-  lines.push(TASK_3_DATA.section38.inspirationLabel);
-  lines.push(TASK_3_DATA.section38.inspirationUrl);
-  lines.push(...TASK_3_DATA.section38.closingParagraphs);
+  task3.push(TASK_3_DATA.section38.heading);
+  task3.push(TASK_3_DATA.section38.introParagraph);
+  task3.push(TASK_3_DATA.section38.prototypeLabel);
+  task3.push(TASK_3_DATA.section38.prototypeUrl);
+  task3.push(TASK_3_DATA.section38.inspirationLabel);
+  task3.push(TASK_3_DATA.section38.inspirationUrl);
+  task3.push(...TASK_3_DATA.section38.closingParagraphs);
 
-  return lines;
+  return { task1, task3 };
 }
 
-test('verbatim report text matches source attachment plus exact requested updates', () => {
+test('Task 1 and Task 3 remain unchanged against verbatim baseline and Task 2 updates match requirements', () => {
   const rawPath = path.resolve(
     process.cwd(),
     'public/assets/aistudio/Paste_December_12__2026_-_12_30PM_f74ed4d2'
@@ -125,7 +106,6 @@ test('verbatim report text matches source attachment plus exact requested update
         .replace(/^\d+\.\s+(?=The arrow|Contact|The arrow changes|Its arrowhead|It continues)/, '')
     );
 
-  // Apply the exact requested content updates to expected sourceLines
   const oldAutoScan =
     'I also noticed a recent change to the automatic scanning feature. When I first played the game, around two or three weeks earlier, it did not scan automatically in every level. It has since been added across all levels. This is a useful quality-of-life improvement because it makes the searching process smoother.';
   const newAutoScan =
@@ -138,11 +118,6 @@ test('verbatim report text matches source attachment plus exact requested update
   const addedSeekItThemes =
     'Another thing I liked about Seek It was the variety of themes used in its scenes. Some are inspired by recognizable films, characters, and pop-culture references, such as Titanic, The Little Mermaid, Taylor Swift, Totoro, and The Girl with the Dragon Tattoo. I found this approach interesting because players may come across themes they personally recognize or are already interested in. It also makes exploring each new scene more exciting, as you never know what kind of theme you might encounter next.';
 
-  const oldPaperPlaneLogic =
-    'The selection logic would prioritize the earliest unrevealed letters. First, the plane would reveal the first unrevealed letter in an unfinished word. If all eligible words already have their first letters revealed, it would move to the second letters, and continue in the same way. Each remaining unrevealed letter after the plane\'s reveal would give the player 1 gold.';
-  const newPaperPlaneLogic =
-    'The selection logic would prioritize the longest unfinished word. First, the plane would reveal the first unrevealed letter of the longest eligible word. If multiple words are eligible at the same letter position, the longest word would be prioritized. Once all eligible words have their first letters revealed, the plane would move to the second letters, and continue in the same way. Each remaining unrevealed letter after the plane\'s reveal would give the player 1 gold.';
-
   const sourceLines: string[] = [];
   for (const line of baseLines) {
     if (line === oldAutoScan) {
@@ -150,24 +125,70 @@ test('verbatim report text matches source attachment plus exact requested update
     } else if (line === oldSeekItIntro) {
       sourceLines.push(newSeekItIntro);
       sourceLines.push(addedSeekItThemes);
-    } else if (line === oldPaperPlaneLogic) {
-      sourceLines.push(newPaperPlaneLogic);
     } else {
       sourceLines.push(line);
     }
   }
 
-  const dataLines = extractAllTextLinesFromData();
+  const task2Start = sourceLines.indexOf('Task 2 — Word Game Evaluation');
+  const task3Start = sourceLines.indexOf('TASK 3 — AMAZE GO!');
+  assert.notEqual(task2Start, -1);
+  assert.notEqual(task3Start, -1);
 
+  const expectedTask1 = sourceLines.slice(0, task2Start);
+  const expectedTask3 = sourceLines.slice(task3Start);
+  const { task1, task3 } = extractTask1AndTask3LinesFromData();
+
+  assert.deepEqual(task1, expectedTask1, 'Task 1 copy must remain completely unchanged');
+  assert.deepEqual(task3, expectedTask3, 'Task 3 copy must remain completely unchanged');
+
+  // Verify Task 2 requirements
+  const { recommendation, evaluation } = TASK_2_DATA;
   assert.equal(
-    dataLines.length,
-    sourceLines.length,
-    `Line count mismatch: data has ${dataLines.length}, source has ${sourceLines.length}`
+    recommendation.introParagraphs[1],
+    'The existing bonus-word system encourages players to explore additional word combinations, but its reward is mainly currency-based. I think there is an opportunity to make this progression more useful to the main puzzle as well.'
+  );
+  assert.equal(
+    recommendation.coreParagraph.includes('20-word threshold') &&
+      recommendation.coreParagraph.includes('20 to 15 gold'),
+    true
+  );
+  assert.deepEqual(recommendation.logicParagraphs, [
+    'The selection logic would prioritize the longest unfinished word. First, the plane would reveal the first unrevealed letter of the longest eligible word. If multiple words have the same length, one of them would be selected. On each subsequent activation, the plane would again prioritize the longest unfinished word and reveal its first unrevealed letter.',
+    'Each remaining unrevealed letter after the plane\'s reveal would give the player 1 gold.',
+  ]);
+  assert.equal(
+    recommendation.closingParagraphs.includes(
+      'More importantly, this direction fits what I like about Agave Games\' presentation. Its games already have modern visuals, smooth transitions, and polished interactions. A satisfying Paper Plane animation could build on these strengths while keeping Word Tiles simple and enjoyable.'
+    ),
+    true
   );
 
-  for (let i = 0; i < sourceLines.length; i++) {
-    assert.equal(dataLines[i], sourceLines[i], `Mismatch at index ${i}`);
-  }
+  assert.equal(evaluation.heading, 'How I Would Evaluate the Feature');
+  assert.equal(
+    evaluation.introParagraph,
+    'I would evaluate the feature by looking at both engagement and its effect on level progression.'
+  );
+  assert.equal(evaluation.metricsLead, 'Some useful metrics would include:');
+  assert.deepEqual(evaluation.metrics, [
+    'Bonus words found per level',
+    'Percentage of players reaching the 20-word reward',
+    'Paper Plane reward activation rate',
+    'Level completion rate',
+    'Average number of hints used per level',
+    'Player retention',
+  ]);
+  assert.equal(
+    evaluation.closingParagraph,
+    'I would also compare player behaviour before and after introducing the feature. This would help determine whether the Paper Plane makes bonus words more engaging without reducing the satisfaction of solving the main puzzle.'
+  );
+
+  const task2Json = JSON.stringify(TASK_2_DATA).toLowerCase();
+  assert.equal(
+    task2Json.includes('earliest unrevealed') || task2Json.includes('earliest letter'),
+    false,
+    'Task 2 must not contain outdated earliest-letter logic'
+  );
 });
 
 test('all referenced image files exist on disk, Pinocchio screenshot is included in Seek It, and no Switch Gate screenshot is included', () => {

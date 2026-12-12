@@ -446,10 +446,6 @@ export const TASK_2_DATA = {
             aspect: 'portrait',
           },
         },
-        {
-          type: 'paragraph',
-          text: 'I think this existing system offers a good opportunity for a small improvement, without introducing an entirely new progression feature.',
-        },
       ],
     },
     {
@@ -589,7 +585,7 @@ export const TASK_2_DATA = {
     paragraphs: [
       'Looking at these games together, I noticed that additional features do not always need to be large progression systems.',
       'Zen Word\'s Extra Words reward is a good example of how a small addition can make an existing mechanic more enjoyable. Word Search Explorer\'s Daily Quote Challenge provides a different type of puzzle without moving too far away from its core gameplay. Wordscapes, on the other hand, shows how a much larger collection system can support long-term engagement.',
-      'For Word Tiles, I would focus on smaller additions that improve the existing experience rather than introducing a large meta-game. The bonus-word system already provides a natural starting point for this.',
+      'For Word Tiles, the existing bonus-word system provides a natural starting point for this kind of smaller improvement.',
     ],
   },
   recommendation: {
@@ -603,20 +599,43 @@ export const TASK_2_DATA = {
     },
     design2: {
       src: '/assets/aistudio/ka__t_u_ak_2_57c7208d.png',
-      alt: 'Proposed Word Tiles Paper Plane design step 2: earliest unrevealed letter K revealed and gold coins awarded on remaining tiles',
+      alt: 'Proposed Word Tiles Paper Plane design step 2: first unrevealed letter K revealed in the longest unfinished word and gold coins awarded on remaining tiles',
       caption: 'Proposed Word Tiles Design (2/2) — First unrevealed letter revealed + 1 gold per remaining letter',
       aspect: 'portrait' as const,
       badge: 'Original Proposal — Word Tiles',
     },
-    paragraphs: [
+    introParagraphs: [
       'I would introduce a Paper Plane reward inspired by Zen Word, adapting it to Word Tiles\' existing bonus-word system.',
-      'Currently, players receive 20 gold after finding 20 bonus words. I would keep the same 20-word threshold but reduce the direct reward from 20 to 15 gold. When players reach the threshold, a Paper Plane animation would appear and reveal an unrevealed letter in one of the unfinished words.',
-      'The selection logic would prioritize the longest unfinished word. First, the plane would reveal the first unrevealed letter of the longest eligible word. If multiple words are eligible at the same letter position, the longest word would be prioritized. Once all eligible words have their first letters revealed, the plane would move to the second letters, and continue in the same way. Each remaining unrevealed letter after the plane\'s reveal would give the player 1 gold.',
-      'This would make bonus words useful in two ways: they would provide additional currency and gradually help players with the main puzzle. It also gives players a reason to keep looking for bonus words even when they are not necessary to complete the level.',
-      'I don\'t think every update needs to introduce a major new system. Sometimes, a small addition to an existing mechanic can make the experience noticeably better. Paper Plane builds on something Word Tiles already has, so it wouldn\'t require an entirely new progression layer. I believe it could be implemented relatively quickly, potentially within one or two development sprints.',
-      'More importantly, this direction fits what I like about Agave Games\' presentation. Its games already have modern visuals, smooth transitions, and polished interactions. A satisfying Paper Plane animation could build on these strengths while keeping Word Tiles simple and enjoyable.',
-      'My recommendation is to improve the existing bonus-word experience rather than introduce a large collection or upgrade system. It is a relatively small change, but one that could make an existing part of the game feel more rewarding.',
+      'The existing bonus-word system encourages players to explore additional word combinations, but its reward is mainly currency-based. I think there is an opportunity to make this progression more useful to the main puzzle as well.',
     ],
+    coreParagraph:
+      'Currently, players receive 20 gold after finding 20 bonus words. I would keep the same 20-word threshold but reduce the direct reward from 20 to 15 gold. When players reach the threshold, a Paper Plane animation would appear and reveal an unrevealed letter in one of the unfinished words.',
+    logicParagraphs: [
+      'The selection logic would prioritize the longest unfinished word. First, the plane would reveal the first unrevealed letter of the longest eligible word. If multiple words have the same length, one of them would be selected. On each subsequent activation, the plane would again prioritize the longest unfinished word and reveal its first unrevealed letter.',
+      'Each remaining unrevealed letter after the plane\'s reveal would give the player 1 gold.',
+    ],
+    closingParagraphs: [
+      'This gives players a reason to keep looking for bonus words even when they are not necessary to complete the level.',
+      'Because Paper Plane builds on Word Tiles\' existing bonus-word system rather than introducing a new progression layer, it could be implemented relatively quickly, potentially within one or two development sprints.',
+      'More importantly, this direction fits what I like about Agave Games\' presentation. Its games already have modern visuals, smooth transitions, and polished interactions. A satisfying Paper Plane animation could build on these strengths while keeping Word Tiles simple and enjoyable.',
+    ],
+  },
+  evaluation: {
+    id: 'task-2-evaluation',
+    heading: 'How I Would Evaluate the Feature',
+    introParagraph:
+      'I would evaluate the feature by looking at both engagement and its effect on level progression.',
+    metricsLead: 'Some useful metrics would include:',
+    metrics: [
+      'Bonus words found per level',
+      'Percentage of players reaching the 20-word reward',
+      'Paper Plane reward activation rate',
+      'Level completion rate',
+      'Average number of hints used per level',
+      'Player retention',
+    ],
+    closingParagraph:
+      'I would also compare player behaviour before and after introducing the feature. This would help determine whether the Paper Plane makes bonus words more engaging without reducing the satisfaction of solving the main puzzle.',
   },
 };
 

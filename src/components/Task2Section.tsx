@@ -52,7 +52,7 @@ function getPortraitWidthClass(src: string): string | undefined {
 }
 
 export default function Task2Section({ onOpenLightbox }: Task2SectionProps) {
-  const { recommendation } = TASK_2_DATA;
+  const { recommendation, evaluation } = TASK_2_DATA;
 
   return (
     <section
@@ -109,6 +109,12 @@ export default function Task2Section({ onOpenLightbox }: Task2SectionProps) {
             className="rounded-lg px-3 py-1.5 text-xs font-semibold text-[#B45309] transition-colors hover:bg-[#FEF3C7]/60 whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D97706]"
           >
             Paper Plane Proposal
+          </a>
+          <a
+            href={`#${evaluation.id}`}
+            className="rounded-lg px-3 py-1.5 text-xs font-semibold text-[#2B48C4] transition-colors hover:bg-[#EEF2FF] whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3B5BDB]"
+          >
+            Feature Evaluation
           </a>
         </nav>
 
@@ -284,11 +290,13 @@ export default function Task2Section({ onOpenLightbox }: Task2SectionProps) {
             </h3>
           </div>
 
-          {/* Paragraph 1 */}
-          <div className="mt-6 max-w-[68ch]">
-            <p className="text-[16.5px] leading-[1.78] text-[#353144]">
-              {recommendation.paragraphs[0]}
-            </p>
+          {/* Opening & Player Need */}
+          <div className="mt-6 max-w-[68ch] space-y-5">
+            {recommendation.introParagraphs.map((p, idx) => (
+              <p key={idx} className="text-[16.5px] leading-[1.78] text-[#353144]">
+                {p}
+              </p>
+            ))}
           </div>
 
           {/* Visual Introduction: Two Original Paper Plane Designs Together as a Sequence */}
@@ -334,7 +342,7 @@ export default function Task2Section({ onOpenLightbox }: Task2SectionProps) {
             </div>
           </div>
 
-          {/* Paragraph 2 + Design 1 */}
+          {/* Core Mechanic + Design 1 */}
           <EditorialPair
             className="mt-10"
             image={recommendation.design1}
@@ -347,11 +355,11 @@ export default function Task2Section({ onOpenLightbox }: Task2SectionProps) {
             align="center"
           >
             <p className="text-[16.5px] leading-[1.78] text-[#353144]">
-              {recommendation.paragraphs[1]}
+              {recommendation.coreParagraph}
             </p>
           </EditorialPair>
 
-          {/* Paragraph 3 + Design 2 */}
+          {/* Selection Logic + Design 2 */}
           <EditorialPair
             className="mt-8"
             image={recommendation.design2}
@@ -363,48 +371,71 @@ export default function Task2Section({ onOpenLightbox }: Task2SectionProps) {
             figureSize="feature"
             align="center"
           >
-            <p className="text-[16.5px] leading-[1.78] text-[#353144]">
-              {recommendation.paragraphs[2]}
-            </p>
+            <div className="space-y-4">
+              {recommendation.logicParagraphs.map((p, idx) => (
+                <p key={idx} className="text-[16.5px] leading-[1.78] text-[#353144]">
+                  {p}
+                </p>
+              ))}
+            </div>
           </EditorialPair>
 
-          {/* Paragraphs 4 - 7 */}
+          {/* Closing Paragraphs */}
           <div className="mt-10 max-w-[68ch] space-y-5">
-            {recommendation.paragraphs.slice(3).map((p, idx) => (
-              <p
-                key={idx}
-                className={`text-[16.5px] leading-[1.78] ${
-                  idx === recommendation.paragraphs.slice(3).length - 1
-                    ? 'rounded-2xl border border-[#D97706]/20 bg-white/80 px-5 py-4 font-medium text-[#1D1A2B]'
-                    : 'text-[#353144]'
-                }`}
-              >
+            {recommendation.closingParagraphs.map((p, idx) => (
+              <p key={idx} className="text-[16.5px] leading-[1.78] text-[#353144]">
                 {p}
               </p>
             ))}
           </div>
+        </article>
 
-          {/* Larger End Showcase of Both Paper Plane Designs Together */}
-          <div className="mt-10 rounded-2xl border border-[#D97706]/25 bg-white p-6 sm:p-10">
-            <div className="flex flex-col items-center justify-center gap-8 md:flex-row md:items-start md:gap-10">
-              <ReportFigure
-                image={recommendation.design1}
-                onOpenLightbox={onOpenLightbox}
-                size="large"
-              />
-              <div
-                aria-hidden="true"
-                className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[#FEF3C7] text-[#B45309] md:mt-56"
-              >
-                <ArrowRight className="h-5 w-5 rotate-90 md:rotate-0" />
-              </div>
-              <ReportFigure
-                image={recommendation.design2}
-                onOpenLightbox={onOpenLightbox}
-                size="large"
-              />
-            </div>
+        {/* How I Would Evaluate the Feature */}
+        <article
+          id={evaluation.id}
+          aria-labelledby="task-2-evaluation-heading"
+          className="mt-14 rounded-3xl border border-[#3B5BDB]/18 bg-white p-7 shadow-xs sm:p-11"
+        >
+          <div className="flex items-center gap-3">
+            <span className="h-1 w-6 rounded-full bg-[#3B5BDB]" aria-hidden="true" />
+            <span className="text-xs font-semibold tracking-wider text-[#2B48C4] uppercase">
+              Feature Measurement · Word Tiles
+            </span>
           </div>
+          <h3
+            id="task-2-evaluation-heading"
+            className="mt-3 font-display text-2xl font-bold tracking-tight text-[#1D1A2B]"
+          >
+            {evaluation.heading}
+          </h3>
+
+          <p className="mt-5 max-w-[68ch] text-[16.5px] leading-[1.78] text-[#353144]">
+            {evaluation.introParagraph}
+          </p>
+
+          <div className="mt-6 rounded-2xl border border-[#3B5BDB]/12 bg-[#F7F8FC] p-5 sm:p-6">
+            <p className="text-[15.5px] font-semibold text-[#1D1A2B]">
+              {evaluation.metricsLead}
+            </p>
+            <ul className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2">
+              {evaluation.metrics.map((metric) => (
+                <li
+                  key={metric}
+                  className="flex items-start gap-3 rounded-xl border border-[#1D1A2B]/8 bg-white px-4 py-3 text-[15px] leading-snug text-[#353144]"
+                >
+                  <span
+                    className="mt-2 h-2 w-2 shrink-0 rounded-full bg-[#3B5BDB]"
+                    aria-hidden="true"
+                  />
+                  <span>{metric}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <p className="mt-6 max-w-[68ch] text-[16.5px] leading-[1.78] text-[#353144]">
+            {evaluation.closingParagraph}
+          </p>
         </article>
       </div>
     </section>
