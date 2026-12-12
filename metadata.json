@@ -1,0 +1,6 @@
+{
+  "name": "Agave Games Product Case Study",
+  "description": "Product evaluation and obstacle design case study covering Hidden-Object Games, Word Games, and Amaze GO! Mirror mechanic proposal.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,418 @@
+# TASK 1 — HIDDEN-OBJECT GAME EVALUATION
+
+I evaluated five hidden-object games: Find ’Em All, Find the Cat 2, Differences: Find & Spot It, Hidden Objects: Seek It, and Search It. Although they share the same basic idea of finding objects in a scene, they approach the experience differently. Some focus on a relaxed and cute atmosphere, while others add more challenge through lives, timers, or a larger number of targets. I found that the strongest games are not necessarily the ones with the most features, but the ones where the core gameplay, theme, and additional systems work well together.
+
+## 1. Find ’Em All — Agave Games
+
+[VISUAL — Place `findemall main.jpeg` here to introduce the game and its visual identity.]
+
+Find ’Em All has a simple and accessible core mechanic. Players search for objects in illustrated scenes, with the game gradually introducing more content around this basic loop. The visual style is friendly, and the cat theme gives the game a clear identity.
+
+One of its more meaningful progression features is the cat collection, which becomes available at Level 24. Cats are introduced through themed groups, with a new group appearing every three levels. Players also receive a magnifier when collecting a themed cat. I like that the reward is connected to completing a collection rather than being presented as a completely separate milestone.
+
+[VISUAL — Place `find em all collection themed cat.jpeg` after this paragraph. This is the collection and themed-cat progression screenshot.]
+
+The game also includes daily tasks, a lucky wheel, and an automatic scanning feature. These additions give players reasons to return without changing the core gameplay too much. The encouraging messages that appear when finding difficult objects are another nice detail. They make the experience feel more supportive, especially in a game that is meant to be relaxing.
+
+One thing I noticed is that advertising can interrupt the experience. Find ’Em All uses banner ads and interstitial ads after levels, and I also encountered them when starting levels. I would be interested in testing whether delaying forced ads during the first 20 levels could improve early retention. I would not treat this as an automatic recommendation, though; it should be evaluated through retention and monetization data.
+
+Overall: Find ’Em All provides a straightforward hidden-object experience with a friendly theme and a useful collection system. Its progression features add value, although I think there is room to make the overall experience feel more engaging.
+
+## 2. Find the Cat 2 — Agave Games
+
+Find the Cat 2 feels like a more developed version of Find ’Em All. Both games have similar foundations, but I think Find the Cat 2 makes better use of its cat theme. Collecting cats feels more meaningful because it is closely connected to the entire identity of the game, rather than being just one feature among many.
+
+[VISUAL — Place `ftc2 game page.jpeg` after this paragraph as the main gameplay example.]
+
+Its strongest aspect is the way it combines the main gameplay with secondary activities. Key Hunt and Scoop Treasures offer different ways to play, while Scoop Treasures also gives players two scoops per game. These activities help break up the usual level progression and give players another reason to keep playing.
+
+[VISUAL — Place `ftc2 key hunt.jpeg` here to illustrate the secondary activity.]
+
+I particularly liked Epic Journey. It appears to reuse levels from Find ’Em All, but presents them within a separate progression experience. I think this is a smart approach: existing content can be given another purpose through a different layer of progression, without requiring the team to create an entirely new set of levels.
+
+[VISUAL — Place `ftc2 epic journey.jpeg` after this paragraph.]
+
+The Daily Tasks activity is another good example. Players have a limited time to find cats, and the levels appear to reuse content from the first Find the Cat game. It gives players a reason to return regularly while making use of content that already exists.
+
+[VISUAL — Place `ftc2 daily challenge.jpeg` after this paragraph.]
+
+I also noticed a recent change to the automatic scanning feature. When I first played the game, around two or three weeks earlier, it did not scan automatically in every level. It has since been added across all levels. This is a useful quality-of-life improvement because it makes the searching process smoother.
+
+The game also uses encouraging messages when players find difficult objects. Together with the cat-focused presentation and secondary activities, these small details make the experience feel rewarding without creating unnecessary pressure.
+
+Overall: Find the Cat 2 has the strongest meta-game structure among the games I evaluated. Its secondary activities are especially successful because they give players different reasons to return, while reusing content from other games is an efficient way to expand the experience.
+
+## 3. Differences: Find & Spot It — Guru Puzzle Game
+
+Unlike the other games in this comparison, Differences: Find & Spot It is based on comparing two images rather than searching for objects in a single scene. Players usually need to find 15 differences, although some special levels contain 20.
+
+[VISUAL — Place `differences game page.jpeg` after this paragraph to show the two-image comparison gameplay. Do not add a separate close-up of the correct-answer circle or the life counter.]
+
+The game clearly communicates correct and incorrect interactions. Correctly identifying a difference creates a green circle, while an incorrect tap produces a red cross and costs one of the player's five lives. The onboarding also introduces the zoom feature, which is useful for inspecting smaller details.
+
+I think the life system makes the game more challenging than the other experiences in this comparison. However, it also means that mistakes have a more immediate consequence. Whether this is positive depends on the type of experience the game is trying to create. For a more challenging game, a wrong-tap penalty can make sense. For a cozy game such as Find the Cat 2, I think the same mechanic could create unnecessary pressure.
+
+The Daily Puzzle adds a separate timed activity and gives players an opportunity to earn coins. It is a good way to offer something different from the regular levels.
+
+[VISUAL — Place `differencces daily challegence.jpeg` after this paragraph to illustrate the Daily Puzzle.]
+
+Compared with the other games, however, I found its longer-term progression less developed. The main experience is focused on completing individual puzzles, and there is less of a collection or meta-game layer to make progression feel more personal. I also noticed that returning to the home screen can sometimes reset the current level, without a clear confirmation step. This can be frustrating when a player leaves a level unintentionally.
+
+Overall: Differences has a clear and familiar mechanic, and its visual feedback makes the gameplay easy to understand. Its main strength is the challenge of comparing images, but its progression and navigation could offer a more consistent experience.
+
+## 4. Hidden Objects: Seek It — NimbleMind
+
+Seek It is one of the games I enjoy playing in general, and I personally prefer its overall experience to Find ’Em All. Its scenes are built around recognizable themes and locations, with objects that generally fit the setting. Some targets can be difficult to spot, which gives the searching process a satisfying level of challenge.
+
+In the levels I played, the target list usually contained 30 objects. Players have five lives, and incorrect taps cost a life. The game also provides hints, and players can continue after running out of lives by spending 500 coins. A tournament feature becomes available during progression, adding another activity beyond the regular levels.
+
+One of the strongest parts of Seek It is how alive its scenes can feel. Objects can move, but I particularly noticed the characters on screen. For example, in the Titanic-themed scene, the two main characters move back and forth. This kind of animation makes the environment feel more dynamic and gives the player something interesting to notice beyond the objects on the target list.
+
+[VISUAL — Place `seek it titanic game page.jpeg` after this paragraph. This is the key Seek It screenshot because it supports the point about moving characters and the themed environment.]
+
+The scene itself also takes up a relatively smaller portion of the screen compared with some other games I tried. Even so, I think the visual presentation and animations help the game stand out. The themed environments are enjoyable to explore, and I like that the objects generally belong to the scene rather than feeling completely disconnected from it.
+
+The tournament feature provides an additional reason to keep playing. I would also consider giving the fox character shown during loading a more visible role in the main experience, perhaps by featuring it on the home screen or using it as part of the game's visual identity.
+
+[VISUAL — Place `seek it loading dog.jpeg` after this paragraph to show the loading character mentioned in the text.]
+
+Overall: Seek It's biggest strength, for me, is the atmosphere of its scenes. The character animations make the environments feel more alive, and the combination of recognizable themes and challenging objects makes it a game I genuinely enjoy returning to.
+
+## 5. Search It — Leap Game Studios
+
+Search It offers a slightly different approach to hidden-object gameplay. After the early levels, the scenes generally contain around 50 objects to find. The target list can include several different object types, with different required quantities for each one. This adds variety, but it can also make the search feel less focused.
+
+[VISUAL — Place `search it game page.jpeg` after this paragraph to show the scene and its target list.]
+
+I sometimes found myself tapping objects just to check whether they were part of the target list. There are many different things to look for, and switching between target types can make it harder to concentrate on one search. This is not necessarily a problem with the difficulty itself, but it does affect how clear the searching process feels.
+
+An important difference is that incorrect taps do not result in a life penalty. This makes the experience more forgiving and allows players to explore the scene without worrying about making mistakes.
+
+The Compass is one of the features I liked most. It is a useful tool that helps players when they get stuck, and it fits naturally into the core gameplay. The game also includes Mushroom Hunt, which appears to use a mechanic similar to Find the Cat 2's Key Hunt. I think these kinds of secondary activities are a good way to give players something different to do between regular levels.
+
+[VISUAL — Place `search it compass.jpeg` after this paragraph to show the Compass feature.]
+
+Search It also includes achievements, such as rewarding players for completing levels on consecutive days. In terms of monetization, I encountered banner and interstitial ads from around Level 20 in my playthrough. Players can also watch rewarded ads to multiply their coin rewards.
+
+Overall: Search It has a good variety of objects and useful additional features, particularly the Compass. Its more forgiving approach is appealing, although the large number of different targets can sometimes make the searching experience feel less focused.
+
+## Overall Comparison and Key Takeaways
+
+The games show that small differences in the way hidden-object gameplay is presented can create very different experiences.
+
+Find the Cat 2 has the strongest meta-game structure. Its secondary activities create additional reasons to play, and its cat-focused identity makes collecting rewards feel meaningful. The use of existing levels in Epic Journey and Daily Tasks is also a practical way to add more content and progression without building everything from scratch.
+
+Seek It stands out through its scene presentation and animations. The moving characters and themed environments make the scenes enjoyable to explore. It is also a game I personally enjoy more than Find ’Em All, which shows how much the overall presentation can influence the experience beyond the basic searching mechanic.
+
+Search It offers variety, but sometimes at the cost of focus. Its larger target lists and different object categories create a more demanding search, while features such as Compass and Mushroom Hunt help make the experience more engaging.
+
+Differences takes a more challenge-oriented approach. Its five-life system gives incorrect taps a consequence, while the other games show that removing this pressure can be more suitable for a relaxed experience.
+
+One important difference across the games is how they handle mistakes. I do not think a wrong-tap penalty is automatically good or bad. It depends on the intended player experience. A more challenging game can benefit from it, but applying the same system to a cozy, collection-focused game could make the experience less enjoyable.
+
+Finally, I think monetization should be considered together with early player experience. Forced ads can interrupt the flow of a hidden-object game, particularly before players have become invested in its progression. Testing different ad introduction points could help identify a better balance between monetization and early retention.
+
+Overall, my main takeaway is that a strong hidden-object game does not need to make every level more complicated. A clear core mechanic, a theme that supports the experience, and a few well-integrated secondary activities can be more effective than adding many features that do not strengthen the main loop.
+
+
+# Task 2 — Word Game Evaluation
+
+I evaluated four word games: Word Tiles by Agave Games, Zen Word by Oakever, Word Search Explorer by PlaySimple, and Wordscapes by PeopleFun. Although all four games revolve around finding words, they approach the experience in different ways through their core mechanics and progression systems.
+
+My main goal was to understand what makes each game engaging and identify features that could make sense for Word Tiles. I don't think every successful feature from another game should automatically be added. The important part is finding something that fits the existing experience.
+
+## 1. Game Comparison
+
+### Word Tiles — Agave Games
+
+Word Tiles is built around connecting available letters to form words. Completed words are displayed in straight horizontal or vertical lines rather than intersecting with each other in a traditional crossword structure.
+
+[VISUAL — Place `word tiles game page.jpeg` after this paragraph to show the core gameplay and the straight word layout.]
+
+The game has a modern and polished presentation, with smooth transitions and animations. I think this is one of Agave Games' strengths: the experience feels visually clean and enjoyable without becoming unnecessarily complicated.
+
+It also includes a bonus-word system. Players can find additional words that are not part of the main puzzle, and every 20 bonus words grant a reward of 20 gold. This encourages players to explore more possible word combinations instead of stopping as soon as they complete the level.
+
+[VISUAL — Place `word tiles bonus word.jpeg` after this paragraph to show the existing bonus-word system.]
+
+I think this existing system offers a good opportunity for a small improvement, without introducing an entirely new progression feature.
+
+### Zen Word — Oakever
+
+Zen Word uses a ring of letters that players connect to form words. Completed words appear in a vertical list rather than a crossword-style board. The game also includes shuffle and hint options.
+
+[VISUAL — Place `zen word game page.jpeg` after this paragraph to show the letter ring and word layout.]
+
+One feature that stood out to me was its Extra Words reward system. Players collect progress by finding words beyond the required answers. Once enough extra words have been found, a Paper Plane animation is triggered. I like this approach because it turns an otherwise optional action into a more satisfying reward experience.
+
+[VISUAL — Place `zen game paper plane.jpeg` after this paragraph as the reference for the Paper Plane reward. This is the reference game, not your proposed Word Tiles design.]
+
+Rather than simply giving players coins, the animation makes the reward feel more engaging. It is a relatively small feature, but it adds a nice touch to the overall experience.
+
+### Word Search Explorer — PlaySimple
+
+Word Search Explorer uses a traditional letter-grid mechanic. Players find words by tracing them through the grid, which gradually becomes larger as they progress through the levels. The game also includes power-ups that can rotate the board or remove letters.
+
+[VISUAL — Place `word search game page.jpeg` after this paragraph to show the letter grid.]
+
+Its progression system includes a Wisdom Tree, while the Daily Quote Challenge offers a separate activity. Players complete quote-based puzzles and can build a collection of quotes.
+
+I found this challenge particularly interesting because it gives the word-search mechanic a different context. Instead of simply finding words from a list, players work towards completing familiar quotes. It adds variety while still making use of the game's main mechanic.
+
+[VISUAL — Place `word search quote.jpeg` after this paragraph to show the Daily Quote Challenge.]
+
+### Wordscapes — PeopleFun
+
+Wordscapes also uses a circular letter-selection mechanic, but completed words fill a crossword-style board. Unlike Word Tiles, words intersect and share letters, creating a connected puzzle structure.
+
+[VISUAL — Place `wordscapes progress page.jpeg` after this paragraph to show the game's environmental progression.]
+
+Its presentation is built around environmental progression, with different locations and landscapes appearing as players advance.
+
+The most significant additional system I looked at was Wildlife, which becomes available at Level 36. Players collect animals from eggs, with different rarity levels, and can upgrade and interact with them. Duplicate animals contribute to progression, while the system also connects to other parts of the game, including Wisdom and leaderboards.
+
+[VISUAL — Place `wordscapes animal.jpeg` after this paragraph to illustrate the Wildlife collection.]
+
+Wildlife is a substantial meta-game system. It gives players another long-term goal beyond completing word puzzles and creates an additional collection and upgrade loop. However, I don't think this necessarily means Word Tiles should introduce something similar. It would require considerably more development and could make a relatively relaxed word game feel more complicated.
+
+## 2. Key Observations
+
+Looking at these games together, I noticed that additional features do not always need to be large progression systems.
+
+Zen Word's Extra Words reward is a good example of how a small addition can make an existing mechanic more enjoyable. Word Search Explorer's Daily Quote Challenge provides a different type of puzzle without moving too far away from its core gameplay. Wordscapes, on the other hand, shows how a much larger collection system can support long-term engagement.
+
+For Word Tiles, I would focus on smaller additions that improve the existing experience rather than introducing a large meta-game. The bonus-word system already provides a natural starting point for this.
+
+## 3. Product Recommendation — Paper Plane for Word Tiles
+
+I would introduce a Paper Plane reward inspired by Zen Word, adapting it to Word Tiles' existing bonus-word system.
+
+[VISUAL — Place your own `kağıt uçak 1.png` and `kağıt uçak 2.png` designs together here as the introduction to your proposed feature. These are your Word Tiles designs, separate from the Zen Word reference screenshot.]
+
+Currently, players receive 20 gold after finding 20 bonus words. I would keep the same 20-word threshold but reduce the direct reward from 20 to 15 gold. When players reach the threshold, a Paper Plane animation would appear and reveal an unrevealed letter in one of the unfinished words.
+
+[VISUAL — Use your own Paper Plane design showing the plane approaching the word as the main visual for this interaction.]
+
+The selection logic would prioritize the earliest unrevealed letters. First, the plane would reveal the first unrevealed letter in an unfinished word. If all eligible words already have their first letters revealed, it would move to the second letters, and continue in the same way. Each remaining unrevealed letter after the plane's reveal would give the player 1 gold.
+
+[VISUAL — Use your own Paper Plane design showing the revealed letter and coin rewards here. Keep the two designs together as a sequence so the reader can understand the feature's flow.]
+
+This would make bonus words useful in two ways: they would provide additional currency and gradually help players with the main puzzle. It also gives players a reason to keep looking for bonus words even when they are not necessary to complete the level.
+
+I don't think every update needs to introduce a major new system. Sometimes, a small addition to an existing mechanic can make the experience noticeably better. Paper Plane builds on something Word Tiles already has, so it wouldn't require an entirely new progression layer. I believe it could be implemented relatively quickly, potentially within one or two development sprints.
+
+More importantly, this direction fits what I like about Agave Games' presentation. Its games already have modern visuals, smooth transitions, and polished interactions. A satisfying Paper Plane animation could build on these strengths while keeping Word Tiles simple and enjoyable.
+
+My recommendation is to improve the existing bonus-word experience rather than introduce a large collection or upgrade system. It is a relatively small change, but one that could make an existing part of the game feel more rewarding.
+
+[VISUAL — End Task 2 with the two Paper Plane designs displayed together at a larger size. Do not add a new mockup or an additional illustration.]
+
+
+# TASK 3 — AMAZE GO!
+
+## 3. Designing a New Obstacle: Mirror
+
+Selected Concept: Mirror  
+Alternative Concept: Switch Gate
+
+### 3.1 Objective & Design Approach
+
+The objective was to introduce a new obstacle that expands Amaze GO!'s existing arrow-based puzzle mechanic without changing its fundamental controls.
+
+I wanted to explore how the board itself could influence arrow movement and create new route-planning decisions. Rather than adding a completely different gameplay system, my goal was to build on the game's existing directional mechanics.
+
+### Initial Idea — Portal
+
+My first idea was a portal mechanic. The concept allowed arrows to enter one portal and emerge from another location on the board. This would create new paths and make players consider how different parts of the board are connected.
+
+I developed an initial prototype to test how this interaction could work within the game's grid structure.
+
+[SCREENSHOT 6 — Place `portal prototype.jpeg` after this paragraph. This is the initial Portal prototype and shows the starting point of the design process.]
+
+### Further Research & Concept Development
+
+After experimenting with the initial portal idea, I continued researching obstacle concepts online to explore other possible directions. During this process, I came across a reference website showcasing different obstacle ideas, including portal-based and safe/box-based mechanics.
+
+These examples gave me a new perspective on how obstacles could interact with the game's existing movement system. Rather than directly reproducing them, I explored how their underlying ideas could be adapted to Amaze GO!.
+
+This led to two refined concepts:
+
+- Mirror: I reinterpreted the portal idea as a reflective surface. Instead of transporting arrows between two locations, the mirror changes their direction by 90 degrees.
+- Switch Gate: I adapted the safe/box idea into a locked barrier that disappears when a key-carrying arrow successfully exits the board.
+
+I developed interactive prototypes for both concepts. After comparing their potential, I selected Mirror as the main proposal because it creates new route-planning challenges while remaining closely connected to the game's original directional mechanic.
+
+[VISUAL — No additional screenshot here. The online inspiration reference is already linked in Section 3.8, and Switch Gate can be explored through the interactive prototype. Keep the report focused on Mirror.]
+
+### 3.2 Concept Development
+
+#### Concept A — Switch Gate
+
+The safe/box-inspired idea was adapted into a locked barrier placed within the board.
+
+Some arrows carry a key icon. When a key-carrying arrow successfully exits, the key detaches and travels toward the corresponding gate, unlocking it.
+
+The gate then breaks apart and completely disappears, allowing previously blocked arrows to continue along their routes.
+
+Only arrows whose actual paths intersect the closed gate are blocked. The gate does not redirect arrows or change their original paths.
+
+If a player taps an arrow whose route intersects a closed gate, the arrow remains in place and the player loses one life.
+
+A key-carrying arrow blocked by another arrow cannot activate the gate.
+
+For the prototype, one key opens one gate.
+
+[VISUAL — No Switch Gate screenshot. The concept is described in the text and can be tested through the interactive prototype link in Section 3.8.]
+
+#### Concept B — Mirror
+
+The portal-inspired idea was reinterpreted as a fixed reflective surface.
+
+Instead of transporting an arrow between two locations, the mirror changes its direction by 90 degrees. This creates a more direct relationship between the obstacle and the existing movement system.
+
+The mirror has two possible orientations: forward slash (/) and backslash (\). Its orientation determines how an incoming arrow is redirected.
+
+[VISUAL — Place `final mirror artwork.png` after this paragraph to introduce the Mirror artwork and its directional forms.]
+
+### 3.3 Mirror — Gameplay Mechanics
+
+The Mirror is a fixed obstacle that occupies one grid position.
+
+Players cannot rotate or move it. Its orientation determines how an incoming arrow changes direction.
+
+There are two orientations:
+
+#### Forward Slash (/)
+
+[VISUAL — Use the forward-slash orientation from your Mirror directional artwork. Keep the diagram close to the corresponding direction table.]
+
+Incoming Direction| Outgoing Direction
+Right| Up
+Left| Down
+Down| Left
+Up| Right
+
+#### Backslash (\)
+
+[VISUAL — Use the backslash orientation from the same directional artwork, matching the style and scale of the previous diagram.]
+
+Incoming Direction| Outgoing Direction
+Right| Down
+Left| Up
+Down| Right
+Up| Left
+
+Every arrow is affected by the mirror. No special arrow type is required.
+
+An arrow can also encounter multiple mirrors during a single move. Each mirror evaluates the arrow's current direction rather than its original direction.
+
+For example:
+
+Right → / → Up → \ → Left
+
+[VISUAL — Place `mirror.png` near this example to show a single reflection and how the arrow's direction changes.]
+
+The first mirror changes the direction from right to up. The second mirror then changes the new upward direction to the left.
+
+[VISUAL — Place `two mirrors.png` after this paragraph to show the route involving two mirrors.]
+
+This makes the order and orientation of mirrors important when planning a route. Players need to consider not only the arrow's initial direction but also how each reflection will affect its next movement.
+
+### 3.4 Level Design Potential
+
+The mechanic allows several difficulty levels:
+
+- Single Mirror: Introduces the reflection rule through one simple interaction.
+- Multiple Mirrors: Requires players to calculate several consecutive direction changes.
+- Complex Routes: Uses mirrors to redirect arrows into different areas of the board.
+- Combined Challenges: Places mirrors among other obstacles to create more involved route-planning puzzles.
+
+The mechanic can therefore be introduced gradually. Players first learn the basic reflection behavior before encountering more complicated arrangements.
+
+I think the possibility of combining multiple mirrors is particularly interesting. Even though the obstacle has a simple rule, changing the orientation and position of each mirror can create many different route combinations.
+
+[VISUAL — Place `Completed route involving multiple mirrors.png` after this section. Use it as the example of a more complex route. Do not create extra level mockups.]
+
+### 3.5 Graphics
+
+The mirror needs to communicate its orientation immediately.
+
+Its diagonal shape provides a visual indication of how the arrow will be redirected. The two orientations must be easy to distinguish, even when placed among multiple arrows and other board elements.
+
+I wanted the obstacle to feel like a natural part of the game rather than a separate interface element. It should be recognizable as a reflective surface while remaining visually consistent with the board.
+
+The arrow remains the main interactive object, while the mirror acts as an environmental element that modifies its route.
+
+The design should therefore remain visually clear without adding unnecessary decorative detail. Most importantly, players should be able to understand the mirror's orientation at a glance.
+
+[VISUAL — Place `final mirror artwork.png` here if it has not already been used above. If used in Section 3.2, do not repeat it; use `mirror.png` here instead to show the Mirror in the board.]
+
+### 3.6 Particles & Special Effects
+
+The effects are intended to reinforce the interaction rather than simply decorate it.
+
+When an arrow contacts a mirror, a brief visual response emphasizes the reflection point. A subtle flash or sparkle can communicate the contact and make the interaction feel responsive.
+
+[VISUAL — Place `mirror contact effect.png` after this paragraph to show the contact effect.]
+
+A short movement trail can also help players follow the arrow's trajectory. This becomes especially useful when multiple reflections occur during a single move, as the player needs to understand how the arrow travels across the board.
+
+The effects should remain short and readable. They should highlight the important moments without covering the arrow or making the board visually crowded.
+
+The main visual feedback would therefore consist of:
+
+- A brief flash or sparkle at the point of contact.
+- A subtle effect when the arrow changes direction.
+- A short trail that follows the arrow's movement.
+
+### 3.7 Animation Style
+
+The arrow should follow its actual calculated route rather than simply appearing at its final position.
+
+When the player selects an arrow, it moves smoothly along the board.
+
+At the moment of reflection:
+
+1. The arrow approaches the mirror.
+2. Contact is visually emphasized.
+3. The arrow changes direction by 90 degrees.
+4. Its arrowhead rotates to match the new direction.
+5. It continues along the new route.
+
+[VISUAL — Place `arrow getting closer.png` beside or immediately after the first part of this sequence to show the arrow approaching the Mirror.]
+
+The same sequence repeats when the arrow encounters additional mirrors.
+
+[VISUAL — Place `arrow changing direction.png` after this paragraph to show the moment of reflection and direction change.]
+
+I think this is particularly important because the player needs to understand how the obstacle affects movement. Showing the complete route makes the mechanic easier to follow and makes each reflection feel more satisfying.
+
+The movement should feel continuous, with no sudden jumps or teleportation. The arrow should visibly reach the mirror, turn, and continue in its new direction.
+
+[VISUAL — Place `sequential mirrors.png` after this paragraph to show the arrow's movement through consecutive reflections.]
+
+When an arrow successfully exits the board, its movement should conclude naturally before it disappears.
+
+[VISUAL — Place `Completed route involving multiple mirrors.png` here only if it has not already been used in Section 3.4. Avoid repeating the same image.]
+
+### 3.8 Final Prototype & Concept Selection
+
+Both concepts were developed into interactive prototypes and remain accessible through the accompanying website.
+
+Interactive Prototype — Switch Gate & Mirror  
+https://emrekaanusta.github.io/Amaze-Go/
+
+Inspiration Reference  
+https://amazego.dumlu.dev/
+
+[VISUAL — Place `final prototype review.png` near the prototype link as a preview of the interactive website. Make the prototype URL clickable. Do not add a separate Switch Gate screenshot.]
+
+Although both concepts offer different ways to add new decisions to the game, I selected Mirror as the main proposal.
+
+The main reason is that Mirror expands the game's existing directional mechanic more directly. Players do not need to learn an entirely new interaction. They already understand how arrows move; they simply need to consider how the mirrors will change their routes.
+
+It also offers room for increasingly complex level designs through different mirror positions, orientations and combinations. Multiple reflections can create challenging puzzles while keeping the core rule relatively simple.
+
+Switch Gate remains available as an alternative prototype. It demonstrates another possible direction, but Mirror felt like the stronger extension of Amaze GO!'s original gameplay.
+
+Overall, I believe Mirror adds a meaningful layer of route planning without taking the game too far away from what makes its core mechanic enjoyable.
